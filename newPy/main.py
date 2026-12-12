@@ -44,7 +44,7 @@ def update_waterballs():
     global waterballs
 
     for waterball in waterballs:
-        waterball.update(delta_time)
+        waterball.update(delta_time, delete_waterball)
 
 def render_objects():
     render_player()
@@ -89,6 +89,17 @@ def set_flip():
     elif direction.x < 0:
         player.set_flip(True)
 
+def delete_waterball(waterball):
+    index = waterballs.index(waterball)
+    waterballs.pop(index)
+    
+def check_waterball_collision():
+    for fireball in fireballs:
+            for waterball in waterballs:
+                if waterball.is_collide_with(fireball):
+                    fireball.reset()
+                    waterball.destroy(delete_waterball)
+
 
 player = Player(SCREEN_WIDTH, SCREEN_HEIGHT)
 
@@ -106,6 +117,7 @@ while running:
 
     update_fireballs()
     update_waterballs()
+    check_waterball_collision()
 
     handle_input()
 
